@@ -18,6 +18,36 @@ const inter = Inter({
 
 const BASE_URL = "https://thakurstechnology.vercel.app";
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Thakur's Technology",
+  url: BASE_URL,
+  logo: `${BASE_URL}/images/logo.png`,
+  description:
+    "Thakur's Technology provides website development, web application development, Android app development, IoT integration and technology consultancy.",
+  email: "thakurstechnology.2025@gmail.com",
+  telephone: "+91-9572786630",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jharsuguda",
+    addressRegion: "Odisha",
+    addressCountry: "IN",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "India",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-9572786630",
+    email: "thakurstechnology.2025@gmail.com",
+    contactType: "customer service",
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi"],
+  },
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
@@ -93,6 +123,16 @@ export default function RootLayout({
       className={`${outfit.variable} ${inter.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
+        <body className="min-h-screen font-sans antialiased">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+            }}
+          />
+
+          <ThemeProvider>{children}</ThemeProvider>
+        </body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
