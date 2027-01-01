@@ -123,16 +123,13 @@ export default function RootLayout({
       className={`${outfit.variable} ${inter.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
-        <body className="min-h-screen font-sans antialiased">
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
-            }}
-          />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
+        />
 
-          <ThemeProvider>{children}</ThemeProvider>
-        </body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
