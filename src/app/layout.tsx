@@ -16,30 +16,68 @@ const inter = Inter({
   display: "swap",
 });
 
+const BASE_URL = "https://thakurstechnology.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://thakurstechnology.vercel.app"),
+  metadataBase: new URL(BASE_URL),
+
   title: {
-    default: "Thakur's Technology | Digital Solutions & Technology Consultancy",
+    default:
+      "Thakur's Technology | Website Development & Digital Solutions",
     template: "%s | Thakur's Technology",
   },
+
   description:
-    "Thakur's Technology transforms ideas into digital reality through website development, web applications, Android development, IoT solutions and technology consultancy.",
+    "Thakur's Technology provides website development, web application development, Android app development, IoT integration and technology consultancy. Turning ideas into digital reality.",
+
   applicationName: "Thakur's Technology",
+
   keywords: [
     "Thakur's Technology",
-    "Website Development",
+    "Website Development Company",
+    "Website Development Services",
     "Web Application Development",
-    "Android Development",
-    "IoT Solutions",
-    "Software Solutions",
+    "Android App Development",
+    "Custom Software Development",
+    "IoT Integration Solutions",
     "Technology Consultancy",
+    "Digital Solutions Company India",
+    "Business Website Development",
   ],
+
+  authors: [{ name: "Thakur's Technology" }],
+  creator: "Thakur's Technology",
+  publisher: "Thakur's Technology",
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
-    title: "Thakur's Technology | Ideas into Reality",
+    title:
+      "Thakur's Technology | Ideas into Reality. Technology into Growth.",
     description:
-      "Technology solutions designed to turn your ideas into digital reality.",
+      "Explore modern website development, web applications, Android apps, IoT solutions and technology consultancy from Thakur's Technology.",
+    url: BASE_URL,
     siteName: "Thakur's Technology",
+    locale: "en_IN",
     type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Thakur's Technology | Digital Solutions",
+    description:
+      "Turning your ideas into digital reality through innovative technology solutions.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 
@@ -55,9 +93,7 @@ export default function RootLayout({
       className={`${outfit.variable} ${inter.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
