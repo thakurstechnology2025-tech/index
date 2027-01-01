@@ -1,4 +1,4 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -13,6 +13,22 @@ import {
   Headset,
   CheckCircle2,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Our Services | Website, Web App & Android Development",
+  description:
+    "Explore Thakur's Technology services, including website development, custom web applications, Android app development, IoT solutions, software consultancy, maintenance and technical support.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Technology Services | Thakur's Technology",
+    description:
+      "Professional website development, web applications, Android apps, IoT solutions and software consultancy tailored to your requirements.",
+    url: "/services",
+    type: "website",
+  },
+};
 
 const services = [
   {

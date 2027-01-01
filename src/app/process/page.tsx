@@ -1,4 +1,4 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
@@ -14,6 +14,22 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+
+export const metadata: Metadata = {
+  title: "Our Process | How We Build Digital Solutions",
+  description:
+    "Discover the six-step development process at Thakur's Technology, from understanding your requirements and planning to design, development, testing, launch and ongoing support.",
+  alternates: {
+    canonical: "/process",
+  },
+  openGraph: {
+    title: "Our Development Process | Thakur's Technology",
+    description:
+      "Learn how we transform your ideas into digital solutions through transparent communication, thoughtful planning and structured development.",
+    url: "/process",
+    type: "website",
+  },
+};
 
 const processSteps = [
   {

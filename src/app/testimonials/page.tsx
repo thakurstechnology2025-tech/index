@@ -1,4 +1,4 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,6 +11,22 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+
+export const metadata: Metadata = {
+  title: "Client Testimonials | Thakur's Technology",
+  description:
+    "Learn about the values and service commitments behind Thakur's Technology. Discover our focus on transparency, communication, quality and client satisfaction.",
+  alternates: {
+    canonical: "/testimonials",
+  },
+  openGraph: {
+    title: "Client Testimonials | Thakur's Technology",
+    description:
+      "Discover the principles that guide Thakur's Technology in building trusted client relationships and delivering digital solutions.",
+    url: "/testimonials",
+    type: "website",
+  },
+};
 
 const benefits = [
   {

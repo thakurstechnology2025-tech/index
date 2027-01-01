@@ -1,4 +1,4 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,6 +14,22 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+
+export const metadata: Metadata = {
+  title: "Technology Insights | Digital Trends, Tips & Guides",
+  description:
+    "Explore technology insights from Thakur's Technology, including website development, web applications, Android development, IoT solutions, software and digital innovation.",
+  alternates: {
+    canonical: "/insights",
+  },
+  openGraph: {
+    title: "Technology Insights & Resources | Thakur's Technology",
+    description:
+      "Discover useful technology guides, development insights and digital innovation resources from Thakur's Technology.",
+    url: "/insights",
+    type: "website",
+  },
+};
 
 const articles = [
   {

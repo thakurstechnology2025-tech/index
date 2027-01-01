@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import {
@@ -9,6 +10,22 @@ import {
   Lightbulb,
   Users,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About Us | Our Mission, Vision & Values",
+  description:
+    "Learn about Thakur's Technology, a digital solutions and technology consultancy company delivering website development, web applications, Android apps, IoT solutions and software services.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About Thakur's Technology | Our Story & Vision",
+    description:
+      "Discover our mission, vision and values, and learn how Thakur's Technology turns ideas into meaningful digital solutions.",
+    url: "/about",
+    type: "website",
+  },
+};
 
 const values = [
   {

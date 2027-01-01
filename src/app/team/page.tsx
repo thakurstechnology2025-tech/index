@@ -1,4 +1,4 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,6 +13,21 @@ import {
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
+export const metadata: Metadata = {
+  title: "Our Team | Meet Thakur's Technology",
+  description:
+    "Meet the people behind Thakur's Technology. Learn about our approach to technology, collaboration, digital solutions and client-focused development.",
+  alternates: {
+    canonical: "/team",
+  },
+  openGraph: {
+    title: "Meet Our Team | Thakur's Technology",
+    description:
+      "Get to know the team and people behind Thakur's Technology and our commitment to building meaningful digital solutions.",
+    url: "/team",
+    type: "website",
+  },
+};
 
 const teamMembers = [
   {
