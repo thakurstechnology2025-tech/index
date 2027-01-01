@@ -30,6 +30,112 @@ export const metadata: Metadata = {
   },
 };
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Technology Services by Thakur's Technology",
+  description:
+    "Website development, web applications, Android development, IoT solutions, software consultancy and technical support.",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      item: {
+        "@type": "Service",
+        name: "Website Development",
+        description:
+          "We create modern, responsive and professional websites that help businesses, institutions and individuals establish a strong online presence.",
+        provider: {
+          "@type": "Organization",
+          name: "Thakur's Technology",
+          url: "https://thakurstechnology.vercel.app",
+        },
+        areaServed: "India",
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      item: {
+        "@type": "Service",
+        name: "Web Application Development",
+        description:
+          "We develop interactive web applications tailored to your business processes, helping you manage information, automate tasks and improve productivity.",
+        provider: {
+          "@type": "Organization",
+          name: "Thakur's Technology",
+          url: "https://thakurstechnology.vercel.app",
+        },
+        areaServed: "India",
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      item: {
+        "@type": "Service",
+        name: "Android Development",
+        description:
+          "We develop user-friendly Android applications designed to provide convenient access to your services and digital experiences.",
+        provider: {
+          "@type": "Organization",
+          name: "Thakur's Technology",
+          url: "https://thakurstechnology.vercel.app",
+        },
+        areaServed: "India",
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 4,
+      item: {
+        "@type": "Service",
+        name: "Smart IoT Solutions",
+        description:
+          "We provide technical guidance and roadmaps for integrating Internet of Things technology into homes, offices and business environments.",
+        provider: {
+          "@type": "Organization",
+          name: "Thakur's Technology",
+          url: "https://thakurstechnology.vercel.app",
+        },
+        areaServed: "India",
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 5,
+      item: {
+        "@type": "Service",
+        name: "Software Solutions & Consultancy",
+        description:
+          "We help clients understand technical possibilities, select appropriate technologies and plan software solutions around their requirements.",
+        provider: {
+          "@type": "Organization",
+          name: "Thakur's Technology",
+          url: "https://thakurstechnology.vercel.app",
+        },
+        areaServed: "India",
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 6,
+      item: {
+        "@type": "Service",
+        name: "Maintenance & Support",
+        description:
+          "We provide ongoing technical assistance to help maintain, improve and support digital products after development and deployment.",
+        provider: {
+          "@type": "Organization",
+          name: "Thakur's Technology",
+          url: "https://thakurstechnology.vercel.app",
+        },
+        areaServed: "India",
+      },
+    },
+  ],
+};
+
 const services = [
   {
     number: "01",
@@ -138,6 +244,12 @@ const services = [
 export default function ServicesPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
 
       {/* HERO */}

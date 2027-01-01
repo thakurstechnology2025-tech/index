@@ -1,29 +1,29 @@
+
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  
   Code2,
   Lightbulb,
   Users,
   Target,
   Rocket,
-  
 } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "Our Team | Meet Thakur's Technology",
+  title: "Our Team | Meet the Leadership of Thakur's Technology",
   description:
-    "Meet the people behind Thakur's Technology. Learn about our approach to technology, collaboration, digital solutions and client-focused development.",
+    "Meet Shivam Kumar Thakur, Founder and CEO, and Namrita Verma, Co-Founder of Thakur's Technology. Discover the expertise and vision behind our technology solutions.",
   alternates: {
     canonical: "/team",
   },
   openGraph: {
-    title: "Meet Our Team | Thakur's Technology",
+    title: "Meet Our Leadership Team | Thakur's Technology",
     description:
-      "Get to know the team and people behind Thakur's Technology and our commitment to building meaningful digital solutions.",
+      "Get to know the founders and leadership behind Thakur's Technology and their commitment to meaningful digital innovation.",
     url: "/team",
     type: "website",
   },
@@ -31,30 +31,45 @@ export const metadata: Metadata = {
 
 const teamMembers = [
   {
-    name: "Founder Name",
-    role: "Founder & CEO",
-    initials: "FN",
+    name: "Shivam Kumar Thakur",
+    role: "Founder & CEO | Lead Developer",
+    image: "/images/shivam.jpg",
+    imageAlt: "Shivam Kumar Thakur, Founder and CEO of Thakur's Technology",
     description:
-      "Driving the company's vision, technology strategy and commitment to delivering meaningful digital solutions.",
+      "Shivam Kumar Thakur is the Founder and CEO of Thakur's Technology, with a strong interest in software development, emerging technologies, and digital innovation. He specializes in developing modern web solutions, applications, and technology-driven systems that solve real-world problems. With a vision of making technology accessible and impactful, he leads the company's technical development, innovation, and strategic direction.",
     expertise: [
-      "Technology Strategy",
-      "Business Development",
-      "Digital Innovation",
+      "Full-Stack Web Development",
+      "Python Programming",
+      "C / C++ Programming",
+      "JavaScript",
+      "Linux & Networking",
+      "Cybersecurity & Network Security",
+      "AI & Automation",
+      "Cloud Technologies",
+      "Software Development",
     ],
     gradient: "from-blue-500/25 via-indigo-500/15 to-cyan-500/10",
+    category: "Technical Leadership",
   },
   {
-    name: "Co-Founder Name",
-    role: "Co-Founder & Operations Head",
-    initials: "CN",
+    name: "Namrita Verma",
+    role: "Co-Founder | Research & Strategic Advisor",
+    image: "/images/Nishu.png",
+    imageAlt: "Namrita Verma, Co-Founder of Thakur's Technology",
     description:
-      "Leading operational planning, coordination and client collaboration to ensure smooth project execution.",
+      "Namrita Verma is the Co-Founder of Thakur's Technology, bringing an academic and research-oriented perspective to the company's vision. With a postgraduate background in Biochemistry and an undergraduate foundation in Zoology, she has developed strong analytical, research, and problem-solving abilities. She contributes to strategic planning, research-based insights, and the company's broader vision of developing meaningful technology-driven solutions.",
     expertise: [
-      "Operations Management",
-      "Project Coordination",
-      "Client Relations",
+      "Biochemistry",
+      "Biological Research",
+      "Scientific Analysis",
+      "Research & Documentation",
+      "Critical Thinking",
+      "Problem-Solving",
+      "Strategic Planning",
+      "Academic Research",
     ],
     gradient: "from-purple-500/25 via-pink-500/15 to-violet-500/10",
+    category: "Research & Strategy",
   },
 ];
 
@@ -107,9 +122,8 @@ export default function TeamPage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-              Behind every successful solution is a team committed to
-              understanding ideas, solving challenges and creating meaningful
-              digital experiences.
+              Meet the people driving our vision, technical innovation,
+              research and commitment to creating meaningful digital solutions.
             </p>
           </div>
         </div>
@@ -128,34 +142,40 @@ export default function TeamPage() {
             </h2>
 
             <p className="mt-4 leading-7 text-muted">
-              Dedicated leadership focused on building reliable technology
-              solutions and strong client relationships.
+              Combining technical expertise, research-oriented thinking and
+              strategic direction to build meaningful technology solutions.
             </p>
           </div>
 
-          <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
-            {teamMembers.map((member, index) => (
+          <div className="mx-auto mt-14 grid max-w-5xl items-start gap-8 md:grid-cols-2">
+            {teamMembers.map((member) => (
               <article
-                key={member.role}
+                key={member.name}
                 className="group overflow-hidden rounded-3xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
               >
-                {/* Photo placeholder */}
+                {/* Team member photograph */}
                 <div
-                  className={`relative flex h-72 items-center justify-center overflow-hidden bg-gradient-to-br ${member.gradient}`}
+                  className={`relative aspect-square w-full overflow-hidden bg-gradient-to-br ${member.gradient}`}
                 >
-                  <div className="absolute inset-0 grid-pattern opacity-50" />
+                  <div className="absolute inset-0 grid-pattern opacity-40" />
 
-                  <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-white/30 bg-white/10 text-5xl font-bold text-foreground shadow-xl backdrop-blur-xl transition duration-300 group-hover:scale-105">
-                    {member.initials}
-                  </div>
+                  <Image
+                    src={member.image}
+                    alt={member.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 450px"
+                    className="relative z-10 object-contain object-center transition duration-500 group-hover:scale-105"
+                  />
 
-                  <span className="absolute bottom-5 left-6 rounded-full border border-border/50 bg-background/80 px-4 py-2 text-xs font-semibold backdrop-blur-lg">
-                    {index === 0 ? "Leadership" : "Operations"}
+                  <span className="absolute bottom-5 left-5 z-20 rounded-full border border-border/50 bg-background/85 px-4 py-2 text-xs font-semibold backdrop-blur-lg">
+                    {member.category}
                   </span>
                 </div>
 
                 <div className="p-7">
-                  <h3 className="text-2xl font-bold">{member.name}</h3>
+                  <h3 className="text-2xl font-bold">
+                    {member.name}
+                  </h3>
 
                   <p className="mt-2 text-sm font-semibold text-primary">
                     {member.role}
@@ -167,7 +187,7 @@ export default function TeamPage() {
 
                   <div className="mt-6 border-t border-border pt-5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
-                      Areas of Focus
+                      Areas of Expertise
                     </h4>
 
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -185,11 +205,6 @@ export default function TeamPage() {
               </article>
             ))}
           </div>
-
-          <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-6 text-muted">
-            Team names, photographs, biographies and expertise shown here are
-            placeholders. We&apos;ll replace them with verified information.
-          </p>
         </div>
       </section>
 
